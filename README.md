@@ -74,3 +74,15 @@ ParkFlow_Day1/
 - Use mock data and React state; no backend/database is included, as required.
 - The layout and colour palette follow the supplied ParkFlow reference: deep navy, teal, green, light grey and white.
 - Update this README with your own name, GitHub repository URL, test evidence and deployed application URL before submission.
+## Author
+
+**Name:** Halima Uwizeye
+
+**Project:** ParkFlow - Parking Management Platform
+
+**GitHub Repository:**
+https://github.com/halimauwizeye1/halima-uwizeye-parkflow-day1
+
+**Live Application:** To be added after deployment.
+
+**Testing Evidence:** To be added after successful testing and production build.

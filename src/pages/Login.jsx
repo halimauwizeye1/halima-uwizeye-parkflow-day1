@@ -13,7 +13,7 @@ export default function Login({ onLogin }) {
       setError("Please enter your email or phone number and password.");
       return;
     }
-    onLogin();
+    onLogin(identity.trim());
   }
 
   return (

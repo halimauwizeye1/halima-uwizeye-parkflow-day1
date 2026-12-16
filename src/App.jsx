@@ -19,6 +19,7 @@ function readStorage(key, fallback) {
 
 export default function App() {
   const [loggedIn, setLoggedIn] = useState(() => readStorage("parkflow_logged_in", false));
+  const [userName, setUserName] = useState(() => readStorage("parkflow_user_name", "ParkFlow Attendant"));
   const [page, setPage] = useState("dashboard");
   const [menuOpen, setMenuOpen] = useState(false);
   const [slots, setSlots] = useState(() => readStorage("parkflow_slots", initialSlots));
@@ -68,7 +69,18 @@ export default function App() {
     notify(`Vehicle ${session.plate} has exited. Slot ${session.slot} is now available.`);
   }
 
-  if (!loggedIn) return <Login onLogin={() => { setLoggedIn(true); notify("Welcome to ParkFlow."); }} />;
+ if (!loggedIn) return (
+  <Login onLogin={(identity) => {
+    const name = identity.includes("@")
+      ? identity.split("@")[0].split(/[._-]/).map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")
+      : "ParkFlow Attendant";
+
+    setUserName(name);
+    localStorage.setItem("parkflow_user_name", JSON.stringify(name));
+    setLoggedIn(true);
+    notify(`Welcome, ${name}!`);
+  }} />
+);
 
   let content;
   switch (page) {
@@ -79,6 +91,23 @@ export default function App() {
     case "settings": content = <Settings />; break;
     default: content = <Dashboard slots={slots} sessions={sessions} setPage={setPage} />;
   }
+return (
+  <>
+    <AppShell
+      page={page}
+      setPage={setPage}
+      menuOpen={menuOpen}
+      setMenuOpen={setMenuOpen}
+      userName={userName}
+    >
+      {content}
+    </AppShell>
 
-  return <><AppShell page={page} setPage={setPage} menuOpen={menuOpen} setMenuOpen={setMenuOpen}>{content}</AppShell>{toast && <div className="toast" role="status">✓ &nbsp; {toast}</div>}</>;
+    {toast && (
+      <div className="toast" role="status">
+        ✓ &nbsp; {toast}
+      </div>
+    )}
+  </>
+);
 }
